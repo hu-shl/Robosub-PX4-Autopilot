@@ -1,0 +1,207 @@
+#!/bin/sh
+#
+# @name BlueROV2 (Heavy Configuration)
+#
+# @type Vectored 6 DOF UUV
+# @class Underwater Robot
+#
+# @output Motor1 motor 1 CCW, bow starboard horizontal, , propeller CCW
+# @output Motor2 motor 2 CCW, bow port horizontal, propeller CCW
+# @output Motor3 motor 3 CCW, stern starboard horizontal, propeller CW
+# @output Motor4 motor 4 CCW, stern port horizontal, propeller CW
+# @output Motor5 motor 5 CCW, bow starboard vertical, propeller CCW
+# @output Motor6 motor 6 CCW, bow port vertical, propeller CW
+# @output Motor7 motor 7 CCW, stern starboard vertical, propeller CW
+# @output Motor8 motor 8 CCW, stern port vertical, propeller CCW
+#
+# @maintainer Thies Lennart Alff <thies.lennart.alff@tuhh.de>
+#
+# @board px4_fmu-v2 exclude
+# @board bitcraze_crazyflie exclude
+#
+
+. ${R}etc/init.d/rc.uuv_defaults
+
+# Overwrite DDS AG IP to `192.168.0.1`
+param set-default UXRCE_DDS_AG_IP -1062731775
+
+# param set-default MAV_1_CONFIG 102
+
+param set-default BAT1_A_PER_V 37.8798
+param set-default BAT1_CAPACITY 18000
+param set-default BAT1_V_DIV 11
+param set-default BAT1_N_CELLS 4
+param set-default BAT_V_OFFS_CURR 0.33
+
+# Set parameters using `param` utility for SITL
+param set-default CA_AIRFRAME 7
+param set-default CA_METHOD 0
+param set-default MAV_TYPE 12
+
+# Board rotation: set to direct replacement of RPi with PX4
+#       with forward facing vehicle forward
+param set-default SENS_BOARD_ROT 16
+
+# Set proper failsafes
+param set-default COM_ACT_FAIL_ACT 0
+param set-default COM_LOW_BAT_ACT 0
+param set-default NAV_DLL_ACT 0
+param set-default GF_ACTION 1
+param set-default NAV_RCL_ACT 1
+
+# disable attitude failure detection
+param set-default FD_TILT_ERROR -1
+
+param set-default CA_ROTOR_COUNT 8
+param set-default CA_R_REV 255
+
+# wesses settings from uuv_robosubv3
+# ================================================================================
+# AIRFRAME GEOMETRY DEFINITION
+# ================================================================================
+# PX4 Body Frame: X = Forward, Y = Right, Z = Down (NED Frame)
+
+# --- THRUSTER 1 --- (3D printed thruster, Front-Left)
+# Position
+param set-default CA_ROTOR0_PX 0.26   # 26cm  forward
+param set-default CA_ROTOR0_PY -0.145    # 14.5cm   left
+param set-default CA_ROTOR0_PZ -0.184     # 18.4cm   up
+# Axis
+param set-default CA_ROTOR0_AX 0.0
+param set-default CA_ROTOR0_AY 0.0
+param set-default CA_ROTOR0_AZ -1.0 #Thrust down
+# Coefficients
+param set-default CA_ROTOR0_KM 0.0
+param set-default CA_ROTOR0_CT 25      # Thrust of 25N at 100%
+
+# --- THRUSTER 2 --- (3D printed thruster, Front-Right)
+# Position
+param set-default CA_ROTOR1_PX 0.26
+param set-default CA_ROTOR1_PY 0.145
+param set-default CA_ROTOR1_PZ -0.184
+# Axis
+param set-default CA_ROTOR1_AX 0.0
+param set-default CA_ROTOR1_AY 0.0      # Thrust Upward
+param set-default CA_ROTOR1_AZ -1.0
+# Coefficients
+param set-default CA_ROTOR1_KM 0.0
+param set-default CA_ROTOR1_CT 25
+
+# --- THRUSTER 3 --- (3D printed thruster, Front-Middle)
+# Position
+param set-default CA_ROTOR2_PX 0.175
+param set-default CA_ROTOR2_PY 0.0
+param set-default CA_ROTOR2_PZ -0.039
+# Axis
+param set-default CA_ROTOR2_AX 0.05
+param set-default CA_ROTOR2_AY 1.0      # Thrust Right(East)
+param set-default CA_ROTOR2_AZ 0.0
+# Coefficients
+param set-default CA_ROTOR2_KM 0.0
+param set-default CA_ROTOR2_CT 7.5
+
+# --- THRUSTER 4 --- (T200, Left)
+# Position
+param set-default CA_ROTOR3_PX 0.0
+param set-default CA_ROTOR3_PY -0.172
+param set-default CA_ROTOR3_PZ 0.0
+# Axis
+param set-default CA_ROTOR3_AX -1.0
+param set-default CA_ROTOR3_AY 0.0      # Thrust Forward
+param set-default CA_ROTOR3_AZ 0.0
+# Coefficients
+param set-default CA_ROTOR3_KM 0.0
+param set-default CA_ROTOR3_CT 35.0     # Thrust of 65N at 100% for T200 @20V
+
+# --- THRUSTER 5 --- (T200, Right)
+# Position
+param set-default CA_ROTOR4_PX 0.0
+param set-default CA_ROTOR4_PY 0.172
+param set-default CA_ROTOR4_PZ 0.0
+# Axis
+param set-default CA_ROTOR4_AX 1.0
+param set-default CA_ROTOR4_AY 0.0      # Thrust Forward
+param set-default CA_ROTOR4_AZ 0.0
+# Coefficients
+param set-default CA_ROTOR4_KM 0.0
+param set-default CA_ROTOR4_CT 35.0     # Thrust of 65N at 100% for T200 @20V
+
+# --- THRUSTER 6 --- (3D printed thruster, Back-Middle)
+# Position
+param set-default CA_ROTOR5_PX -0.23
+param set-default CA_ROTOR5_PY 0.0
+param set-default CA_ROTOR5_PZ -0.039
+# Axis
+param set-default CA_ROTOR5_AX 0.05
+param set-default CA_ROTOR5_AY 1.0      # Thrust Right(East)
+param set-default CA_ROTOR5_AZ 0.0
+# Coefficients
+param set-default CA_ROTOR5_KM 0.0
+param set-default CA_ROTOR5_CT 7.5
+
+# --- THRUSTER 7 --- (3D printed thruster, Back-Left)
+# Position
+param set-default CA_ROTOR6_PX -0.265
+param set-default CA_ROTOR6_PY -0.145
+param set-default CA_ROTOR6_PZ -0.184
+# Axis
+param set-default CA_ROTOR6_AX 0.0
+param set-default CA_ROTOR6_AY 0.0      # Thrust Upward
+param set-default CA_ROTOR6_AZ 1.0
+# Coefficients
+param set-default CA_ROTOR6_KM 0.0
+param set-default CA_ROTOR6_CT 25
+
+
+# --- THRUSTER 8 --- (3D printed thruster, Back-Right)
+ # Position
+ param set-default CA_ROTOR7_PX -0.265
+ param set-default CA_ROTOR7_PY 0.145
+ param set-default CA_ROTOR7_PZ -0.184
+ # Axis
+ param set-default CA_ROTOR7_AX 0.0
+ param set-default CA_ROTOR7_AY 0.0      # Thrust Upward
+ param set-default CA_ROTOR7_AZ 1.0
+ # Coefficients
+ param set-default CA_ROTOR7_KM 0.0
+ param set-default CA_ROTOR7_CT 25
+
+# Map motors 1-7 to AUX out 1-7
+param set-default PWM_AUX_FUNC1 101
+param set-default PWM_AUX_FUNC2 102
+param set-default PWM_AUX_FUNC3 103
+param set-default PWM_AUX_FUNC4 104
+param set-default PWM_AUX_FUNC5 105
+param set-default PWM_AUX_FUNC6 106
+param set-default PWM_AUX_FUNC7 107
+param set-default PWM_AUX_FUNC8 108
+
+# dit is volgens mij de minimum en maximum pwm voor de motoren, dit moet nog getest worden
+# ook stond hier MAIN in plaats van AUX, dit heb ik aangepast naar AUX omdat de motoren op de AUX poorten zitten
+param set-default PWM_AUX_MIN1 1100
+param set-default PWM_AUX_MIN2 1100
+param set-default PWM_AUX_MIN3 1100
+param set-default PWM_AUX_MIN4 1100
+param set-default PWM_AUX_MIN5 1100
+param set-default PWM_AUX_MIN6 1100
+param set-default PWM_AUX_MIN7 1100
+param set-default PWM_AUX_MIN8 1100
+
+param set-default PWM_AUX_MAX1 1900
+param set-default PWM_AUX_MAX2 1900
+param set-default PWM_AUX_MAX3 1900
+param set-default PWM_AUX_MAX4 1900
+param set-default PWM_AUX_MAX5 1900
+param set-default PWM_AUX_MAX6 1900
+param set-default PWM_AUX_MAX7 1900
+param set-default PWM_AUX_MAX8 1900
+
+# dit is volgens mij de disarmed pwm voor de motoren, dit moet nog getest worden
+param set-default PWM_AUX_DIS1 1500
+param set-default PWM_AUX_DIS2 1500
+param set-default PWM_AUX_DIS3 1500
+param set-default PWM_AUX_DIS4 1500
+param set-default PWM_AUX_DIS5 1500
+param set-default PWM_AUX_DIS6 1500
+param set-default PWM_AUX_DIS7 1500
+param set-default PWM_AUX_DIS8 1500
